@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #6d28d9;
+  --brand-primary-2: #8b5cf6;
+  --brand-ink: #1b0b35;
+  --brand-body: #4b4160;
+  --brand-tint: #f5f1fe;
+  --brand-surface: #ffffff;
+  --brand-accent: #d946a6;
+  --brand-success: #16a34a;
+  --brand-danger: #dc2626;
+  --brand-warn: #d97706;
+  --brand-border: #ede7fa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-surface font-sans text-brand-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-brand-ink;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-primary-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-white px-5 py-3 text-sm font-semibold text-brand-ink transition hover:border-brand-primary-2 hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
