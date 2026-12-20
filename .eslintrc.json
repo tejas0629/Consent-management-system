@@ -1,1 +1,22 @@
-{ "extends": "next/core-web-vitals" }
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    "no-restricted-globals": [
+      "error",
+      { "name": "localStorage", "message": "Use lib/cms-store.ts — it is the only module allowed to touch storage." },
+      { "name": "sessionStorage", "message": "Use lib/cms-store.ts — it is the only module allowed to touch storage." }
+    ],
+    "no-restricted-properties": [
+      "error",
+      { "object": "window", "property": "localStorage", "message": "Use lib/cms-store.ts — it is the only module allowed to touch storage." },
+      { "object": "window", "property": "sessionStorage", "message": "Use lib/cms-store.ts — it is the only module allowed to touch storage." },
+      { "object": "globalThis", "property": "localStorage", "message": "Use lib/cms-store.ts — it is the only module allowed to touch storage." }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["lib/cms-store.ts"],
+      "rules": { "no-restricted-globals": "off", "no-restricted-properties": "off" }
+    }
+  ]
+}
