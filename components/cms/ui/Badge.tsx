@@ -3,11 +3,13 @@ import { cn } from "@/lib/cn";
 export type BadgeVariant = "success" | "danger" | "warn" | "neutral" | "accent";
 
 const variants: Record<BadgeVariant, string> = {
-  success: "bg-brand-success/10 text-brand-success ring-brand-success/20",
-  danger: "bg-brand-danger/10 text-brand-danger ring-brand-danger/20",
-  warn: "bg-brand-warn/10 text-brand-warn ring-brand-warn/20",
+  // Small-text AA: status hues are darkened for text only (brand tokens unchanged).
+  // success #166534 6.4:1 · danger #B91C1C 5.5:1 · warn #B45309 4.5:1 · accent #B0257F 5.4:1
+  success: "bg-brand-success/10 text-[#166534] ring-brand-success/20",
+  danger: "bg-brand-danger/10 text-[#B91C1C] ring-brand-danger/20",
+  warn: "bg-brand-warn/10 text-[#B45309] ring-brand-warn/20",
   neutral: "bg-brand-tint text-brand-body ring-brand-border",
-  accent: "bg-brand-accent/10 text-brand-accent ring-brand-accent/20",
+  accent: "bg-brand-accent/10 text-[#B0257F] ring-brand-accent/20",
 };
 
 const dots: Record<BadgeVariant, string> = {

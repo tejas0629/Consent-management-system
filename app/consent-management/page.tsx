@@ -1,6 +1,9 @@
 import {
+  AdminTeaserSection,
   DpdpPrinciplesSection,
+  FourPillarsSection,
   HeroSection,
+  HowItWorksSection,
   WhoItsForSection,
   WithWithoutSection,
 } from "@/components/cms/sections";
@@ -13,6 +16,9 @@ export default function ConsentManagementPage() {
       <HeroSection />
       <DpdpPrinciplesSection />
       <WithWithoutSection />
+      <FourPillarsSection />
+      <HowItWorksSection />
+      <AdminTeaserSection />
       <WhoItsForSection />
     </main>
   );

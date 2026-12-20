@@ -13,7 +13,6 @@ export function DpdpPrinciplesSection() {
   return (
     <SectionShell
       id="dpdp"
-      tint
       eyebrow="Why it's mandatory"
       heading="What the DPDP Act asks of you"
       subheading="Five rules every Data Fiduciary must follow for consent."

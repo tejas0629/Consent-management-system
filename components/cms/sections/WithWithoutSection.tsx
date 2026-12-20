@@ -63,6 +63,7 @@ export function WithWithoutSection() {
   return (
     <SectionShell
       id="compare"
+      tint
       eyebrow="Before & after"
       heading="Consent, without and with a system"
       subheading="Same law, two very different audit days."

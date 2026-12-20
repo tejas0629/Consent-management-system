@@ -13,7 +13,7 @@ const STATS = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-surface px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:pb-24">
+    <section className="relative overflow-hidden bg-brand-tint px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:pb-24">
       {/* soft brand glow behind the screenshot */}
       <div
         aria-hidden
