@@ -1,4 +1,5 @@
 export { AdminTeaserSection } from "./AdminTeaserSection";
+export { DeveloperPanelSection } from "./DeveloperPanelSection";
 export { DpdpPrinciplesSection } from "./DpdpPrinciplesSection";
 export { FourPillarsSection } from "./FourPillarsSection";
 export { HeroSection } from "./HeroSection";

@@ -13,7 +13,6 @@ export function WhoItsForSection() {
   return (
     <SectionShell
       id="who"
-      tint
       eyebrow="Who it's for"
       heading="Built for Indian businesses that handle personal data"
     >

@@ -1,5 +1,6 @@
 import {
   AdminTeaserSection,
+  DeveloperPanelSection,
   DpdpPrinciplesSection,
   FourPillarsSection,
   HeroSection,
@@ -19,6 +20,7 @@ export default function ConsentManagementPage() {
       <FourPillarsSection />
       <HowItWorksSection />
       <AdminTeaserSection />
+      <DeveloperPanelSection />
       <WhoItsForSection />
     </main>
   );
