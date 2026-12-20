@@ -38,20 +38,21 @@ export const WIDGET_THEMES = [
   { name: "Teal", hex: "#0F766E" },
   { name: "Slate", hex: "#334155" },
 ] as const;
+/** Shown under every code panel: the hosts above are illustrative. */
+export const ENDPOINT_NOTE = "Example endpoints — final URLs are issued at onboarding.";
+
 export const WIDGET_LANGS = [
   { code: "en", label: "English" },
   { code: "hi", label: "हिन्दी" },
-  { code: "ta", label: "தமிழ்" },
 ] as const;
 
 export type WidgetPosition = (typeof WIDGET_POSITIONS)[number];
 export type WidgetLang = (typeof WIDGET_LANGS)[number]["code"];
 
-/** Banner copy per language. Hindi and Tamil should be reviewed by a native speaker before launch. */
+/** Banner copy per language. Hindi should be reviewed by a native speaker before launch. */
 export const BANNER_COPY: Record<WidgetLang, { title: string; body: string; accept: string; reject: string; choose: string }> = {
   en: { title: "Your data, your choice", body: "We use your data only for the purposes you agree to.", accept: "Accept all", reject: "Reject all", choose: "Choose purposes" },
   hi: { title: "आपका डेटा, आपकी पसंद", body: "हम आपका डेटा केवल उन्हीं उद्देश्यों के लिए उपयोग करते हैं जिनकी आप सहमति देते हैं।", accept: "सभी स्वीकार करें", reject: "सभी अस्वीकार करें", choose: "उद्देश्य चुनें" },
-  ta: { title: "உங்கள் தரவு, உங்கள் விருப்பம்", body: "நீங்கள் ஒப்புக்கொள்ளும் நோக்கங்களுக்கு மட்டுமே உங்கள் தரவைப் பயன்படுத்துகிறோம்.", accept: "அனைத்தையும் ஏற்கவும்", reject: "அனைத்தையும் நிராகரி", choose: "நோக்கங்களைத் தேர்வுசெய்க" },
 };
 
 export function widgetSnippet(position: WidgetPosition, themeHex: string, lang: WidgetLang) {

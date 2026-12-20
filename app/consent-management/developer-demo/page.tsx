@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DevConsole } from "@/components/cms/developer/DevConsole";
-import { Eyebrow } from "@/components/cms/ui";
+import { DemoFooter, Eyebrow } from "@/components/cms/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Developer Panel preview | Consent Management System | Bandiz Technoz",
-  description: "A preview of the developer console: API keys, the JavaScript consent widget, webhooks, API docs and integration test logs.",
-};
+  description: "Illustrative screens of the developer console: API keys, the JavaScript consent widget, webhooks, API docs and integration test logs.",
+  path: "/consent-management/developer-demo",
+  og: "developer",
+});
 
 export default function DeveloperDemoPage() {
   return (
-    <main className="bg-brand-tint px-3 pb-16 pt-10 sm:px-6 sm:pt-14">
+    <main id="main" tabIndex={-1} className="focus:outline-none bg-brand-tint px-3 pb-16 pt-10 sm:px-6 sm:pt-14">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-3">
@@ -27,6 +30,7 @@ export default function DeveloperDemoPage() {
           </Link>
         </div>
         <DevConsole />
+        <DemoFooter extra="Keys, endpoints and logs here are samples." />
       </div>
     </main>
   );

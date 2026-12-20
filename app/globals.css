@@ -26,6 +26,16 @@
   h1, h2, h3, h4 {
     @apply font-bold tracking-tight text-brand-ink;
   }
+  /* Safety net: every interactive element gets a visible focus ring, even without its own focus classes.
+     :where() keeps specificity at zero so component focus styles still win. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+  /* Scroll targets (skip link, anchors) clear the top edge. */
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
 }
 
 @layer components {
@@ -40,6 +50,19 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Scroll reveals: the server render carries framer-motion's starting opacity/transform inline.
+     !important beats inline styles, so reduced-motion visitors see everything from the first paint. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

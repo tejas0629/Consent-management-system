@@ -17,10 +17,11 @@ export function Reveal({
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, delay, ease: "easeOut" }}
       className={className}
     >
       {children}

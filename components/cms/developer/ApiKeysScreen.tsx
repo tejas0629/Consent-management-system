@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff, KeyRound, Plus } from "lucide-react";
 import { Badge } from "@/components/cms/ui";
 import { SAMPLE_KEYS } from "@/lib/developer-demo";
-import { InertButton, ScreenHeader } from "./ScreenHeader";
+import { InertButton, ScreenHeader } from "@/components/cms/ui";
 
 export function ApiKeysScreen() {
   const [shown, setShown] = useState<Set<number>>(new Set());
@@ -22,7 +22,7 @@ export function ApiKeysScreen() {
         title="API Keys"
         caption="Sample values only — none of these keys exist or work anywhere."
         action={
-          <InertButton>
+          <InertButton label="Generate new key">
             <Plus className="h-4 w-4" aria-hidden /> Generate new key
           </InertButton>
         }

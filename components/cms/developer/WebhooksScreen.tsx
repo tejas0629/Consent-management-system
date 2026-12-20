@@ -2,7 +2,7 @@ import { Send } from "lucide-react";
 import { Badge } from "@/components/cms/ui";
 import { DELIVERIES, SAMPLE_WEBHOOK_URL, WEBHOOK_EVENTS, WEBHOOK_PAYLOAD } from "@/lib/developer-demo";
 import { CodePanel } from "./CodePanel";
-import { InertButton, ScreenHeader } from "./ScreenHeader";
+import { InertButton, ScreenHeader } from "@/components/cms/ui";
 
 export function WebhooksScreen() {
   return (
@@ -11,7 +11,7 @@ export function WebhooksScreen() {
         title="Webhooks"
         caption="Get notified the moment a consent changes. Sample endpoint and deliveries shown."
         action={
-          <InertButton>
+          <InertButton label="Send test event">
             <Send className="h-4 w-4" aria-hidden /> Send test event
           </InertButton>
         }
@@ -23,15 +23,17 @@ export function WebhooksScreen() {
             <input
               id="wh-url"
               readOnly
+              aria-describedby="wh-url-note"
               value={SAMPLE_WEBHOOK_URL}
               className="mt-1 w-full rounded-xl border border-brand-border bg-brand-tint px-3 py-2 font-mono text-xs text-brand-ink"
             />
+            <p id="wh-url-note" className="mt-1 text-xs text-brand-body">Sample endpoint — read-only in this preview.</p>
             <fieldset className="mt-4">
               <legend className="text-xs font-semibold text-brand-ink">Events</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {WEBHOOK_EVENTS.map((e) => (
                   <label key={e.name} className="flex items-center gap-2 text-sm text-brand-ink">
-                    <input type="checkbox" checked={e.on} readOnly disabled className="h-4 w-4 accent-brand-primary" />
+                    <input type="checkbox" checked={e.on} readOnly disabled aria-label={`${e.name} event (preview, not editable)`} className="h-4 w-4 accent-brand-primary" />
                     <code className="font-mono text-xs">{e.name}</code>
                   </label>
                 ))}

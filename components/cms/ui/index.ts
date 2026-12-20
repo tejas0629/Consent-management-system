@@ -7,3 +7,6 @@ export { Reveal } from "./Reveal";
 export { SectionShell } from "./SectionShell";
 export { StatTile } from "./StatTile";
 export { StepFlow, type Step } from "./StepFlow";
+export { TabbedConsole, type ConsoleTab } from "./TabbedConsole";
+export { InertButton, ScreenHeader } from "./ScreenHeader";
+export { DemoFooter } from "./DemoFooter";

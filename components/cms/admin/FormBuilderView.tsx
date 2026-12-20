@@ -153,6 +153,7 @@ export function FormBuilderView() {
                       type="checkbox"
                       defaultChecked={p.required}
                       disabled={p.required}
+                      aria-label={`${PURPOSES[p.id].label} (form preview${p.required ? ", required" : ""})`}
                       className="h-4 w-4 rounded border-brand-border accent-brand-primary"
                     />
                     {PURPOSES[p.id].label}
@@ -164,7 +165,13 @@ export function FormBuilderView() {
                   </label>
                 ))}
               </div>
-              <button type="button" className="btn-primary mt-4 w-full" onClick={(e) => e.preventDefault()}>
+              <button
+                type="button"
+                aria-disabled="true"
+                aria-label="I consent (preview only, submitting is disabled)"
+                className="btn-primary mt-4 w-full cursor-not-allowed"
+                onClick={(e) => e.preventDefault()}
+              >
                 I consent
               </button>
               <p className="mt-2 text-center text-[11px] text-brand-body">Preview only — submitting is disabled.</p>

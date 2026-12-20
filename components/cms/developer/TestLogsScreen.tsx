@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Play } from "lucide-react";
 import { LOG_LINES, REPLAY_LINES, type LogLevel, type LogLine } from "@/lib/developer-demo";
-import { ScreenHeader } from "./ScreenHeader";
+import { ScreenHeader } from "@/components/cms/ui";
 
 const LEVEL_COLOR: Record<LogLevel, string> = { INFO: "#93C5FD", OK: "#86EFAC", ERROR: "#FCA5A5" };
 

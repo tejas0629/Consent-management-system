@@ -14,6 +14,15 @@ export const IMAGES = {
 /** "Book a Demo" target: the contact page on the main bandiztechnoz.com site. */
 export const CONTACT_URL = "https://www.bandiztechnoz.com/contact-us/";
 
+/** Public contact line shown in the closing call to action. */
+export const CONTACT = {
+  site: "https://www.bandiztechnoz.com/",
+  siteLabel: "bandiztechnoz.com",
+  email: "contact@bandiz.in",
+  phone: "+91 97177 31487",
+  phoneE164: "+919717731487",
+} as const;
+
 /* ------------------------------------------------------------------ */
 /* Admin panel demo data                                               */
 /* All contacts are masked. Times are stored as "days ago + clock time" */

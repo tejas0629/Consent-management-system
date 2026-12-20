@@ -14,8 +14,6 @@ type Pillar = {
   href: string;
   linkLabel: string;
   highlight?: boolean;
-  /** Anchor on the card itself (see note on #compliance below). */
-  id?: string;
 };
 
 const PILLARS: Pillar[] = [
@@ -68,19 +66,16 @@ const PILLARS: Pillar[] = [
       "Data access logs and exportable reports",
     ],
     image: IMAGES.complianceVault,
-    url: "bandiztechnoz.com/consent-management/vault",
-    href: "#compliance",
-    linkLabel: "See the vault",
+    url: "bandiztechnoz.com/consent-management/compliance-demo",
+    href: "/consent-management/compliance-demo",
+    linkLabel: "See the vault preview",
     highlight: true,
-    // Temporary home for #compliance until the Phase 6 section exists; move the id there then.
-    id: "compliance",
   },
 ];
 
 function PillarCard({ pillar, n }: { pillar: Pillar; n: number }) {
   return (
     <article
-      id={pillar.id}
       className={cn(
         "relative flex h-full scroll-mt-24 flex-col rounded-2xl border bg-white p-6 shadow-soft transition-shadow hover:shadow-lift sm:p-8",
         pillar.highlight ? "border-2 border-brand-primary/60" : "border-brand-border",

@@ -1,4 +1,5 @@
 export { AdminTeaserSection } from "./AdminTeaserSection";
+export { ComplianceVaultSection } from "./ComplianceVaultSection";
 export { DeveloperPanelSection } from "./DeveloperPanelSection";
 export { DpdpPrinciplesSection } from "./DpdpPrinciplesSection";
 export { FourPillarsSection } from "./FourPillarsSection";
@@ -6,3 +7,7 @@ export { HeroSection } from "./HeroSection";
 export { HowItWorksSection } from "./HowItWorksSection";
 export { WhoItsForSection } from "./WhoItsForSection";
 export { WithWithoutSection } from "./WithWithoutSection";
+export { FaqSection } from "./FaqSection";
+export { FinalCtaSection } from "./FinalCtaSection";
+export { IntegrationSection } from "./IntegrationSection";
+export { PricingTeaserSection } from "./PricingTeaserSection";

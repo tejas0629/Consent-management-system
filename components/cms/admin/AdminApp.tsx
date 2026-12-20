@@ -121,6 +121,7 @@ export function AdminApp() {
               <button
                 type="button"
                 aria-disabled="true"
+                aria-label="Settings (disabled in this demo)"
                 aria-describedby="settings-tip"
                 onClick={(e) => e.preventDefault()}
                 className="flex w-full cursor-not-allowed items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-brand-body/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"

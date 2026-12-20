@@ -4,7 +4,7 @@ import { useState } from "react";
 import { WIDGET_LANGS, WIDGET_POSITIONS, WIDGET_THEMES, widgetSnippet, type WidgetLang, type WidgetPosition } from "@/lib/developer-demo";
 import { BannerPreview } from "./BannerPreview";
 import { CodePanel } from "./CodePanel";
-import { ScreenHeader } from "./ScreenHeader";
+import { ScreenHeader } from "@/components/cms/ui";
 import { Segmented } from "./Segmented";
 
 export function WidgetScreen({ compact = false }: { compact?: boolean }) {

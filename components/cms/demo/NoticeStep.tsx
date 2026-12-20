@@ -40,22 +40,23 @@ export function NoticeStep({ onNext, onManage }: { onNext: () => void; onManage:
       </div>
 
       <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-        <div className="flex gap-3 rounded-xl border border-brand-border p-3">
-          <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden />
-          <div>
-            <dt className="text-xs text-brand-body">Data Fiduciary</dt>
-            <dd className="font-semibold text-brand-ink">{HOSPITAL.fiduciary}</dd>
-          </div>
+        {/* Each group is a plain <div> of <dt>/<dd> only; icons sit inside the <dt> so the list stays valid. */}
+        <div className="relative min-w-0 rounded-xl border border-brand-border p-3 pl-10">
+          <dt className="text-xs text-brand-body">
+            <Building2 className="absolute left-3 top-3.5 h-4 w-4 text-brand-primary" aria-hidden />
+            Data Fiduciary
+          </dt>
+          <dd className="font-semibold text-brand-ink">{HOSPITAL.fiduciary}</dd>
         </div>
-        <div className="flex gap-3 rounded-xl border border-brand-border p-3">
-          <UserRoundCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" aria-hidden />
-          <div className="min-w-0">
-            <dt className="text-xs text-brand-body">Data Protection Officer</dt>
-            <dd className="font-semibold text-brand-ink">{HOSPITAL.dpoName}</dd>
-            <dd className="flex items-center gap-1 break-all text-xs text-brand-body">
-              <Mail className="h-3 w-3 shrink-0" aria-hidden /> {HOSPITAL.dpoEmail}
-            </dd>
-          </div>
+        <div className="relative min-w-0 rounded-xl border border-brand-border p-3 pl-10">
+          <dt className="text-xs text-brand-body">
+            <UserRoundCheck className="absolute left-3 top-3.5 h-4 w-4 text-brand-primary" aria-hidden />
+            Data Protection Officer
+          </dt>
+          <dd className="font-semibold text-brand-ink">{HOSPITAL.dpoName}</dd>
+          <dd className="flex items-center gap-1 break-all text-xs text-brand-body">
+            <Mail className="h-3 w-3 shrink-0" aria-hidden /> {HOSPITAL.dpoEmail}
+          </dd>
         </div>
       </dl>
 

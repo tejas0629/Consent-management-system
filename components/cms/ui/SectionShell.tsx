@@ -36,6 +36,7 @@ export function SectionShell({
       <div className="mx-auto max-w-6xl">
         {hasHeader && (
           <motion.header
+            data-reveal
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}

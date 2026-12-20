@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { CODE_LANGS, ENDPOINTS, requestSnippet, type CodeLang } from "@/lib/developer-demo";
 import { CodePanel } from "./CodePanel";
-import { ScreenHeader } from "./ScreenHeader";
+import { ScreenHeader } from "@/components/cms/ui";
 
 const METHOD_STYLE = {
   GET: "bg-[#DBEAFE] text-[#1E40AF]",
