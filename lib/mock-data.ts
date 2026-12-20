@@ -10,3 +10,6 @@ export const IMAGES = {
   complianceVault: { src: "/images/compliance-vault.png", width: 1200, height: 800, alt: "Compliance vault for consent records" },
   receiptSample: { src: "/images/receipt-sample.png", width: 1200, height: 800, alt: "Sample consent receipt" },
 } as const;
+
+/** "Book a Demo" target: the contact page on the main bandiztechnoz.com site. */
+export const CONTACT_URL = "https://www.bandiztechnoz.com/contact-us/";
