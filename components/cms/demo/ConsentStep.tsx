@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import { AlertCircle, ArrowLeft, Check, Loader2, X } from "lucide-react";
 import { Badge } from "@/components/cms/ui";
 import { DEMO_PURPOSES, type PurposeKey } from "@/lib/consent-demo";
+import { purposeMsg } from "@/lib/consent-i18n";
+import { useT } from "./i18n";
 import { StepHeading } from "./StepHeading";
 import { Switch } from "./Switch";
 
@@ -26,6 +28,7 @@ export function ConsentStep({
   onAccept: () => void;
   onRejectAll: () => void;
 }) {
+  const t = useT();
   const uid = useId();
   const [agreed, setAgreed] = useState(false);
   const [agreeError, setAgreeError] = useState(false);
@@ -42,11 +45,11 @@ export function ConsentStep({
 
   return (
     <div>
-      <StepHeading sub="Choose purpose by purpose. Optional ones start switched off.">Your consent choices</StepHeading>
+      <StepHeading sub={t("consent.sub")}>{t("consent.title")}</StepHeading>
 
       {guardian && (
         <p className="mb-4 rounded-xl bg-brand-warn/10 px-3 py-2 text-sm text-brand-ink">
-          Consent given by parent / guardian: <span className="font-semibold">{guardian}</span>
+          {t("consent.guardian")} <span className="font-semibold">{guardian}</span>
         </p>
       )}
 
@@ -57,12 +60,12 @@ export function ConsentStep({
             <li key={p.key} className="flex items-start gap-4 p-4">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span id={`${uid}-${p.key}-label`} className="font-semibold text-brand-ink">{p.label}</span>
-                  {p.required ? <Badge variant="accent">Required</Badge> : <Badge variant="neutral">Optional</Badge>}
+                  <span id={`${uid}-${p.key}-label`} className="font-semibold text-brand-ink">{t(purposeMsg(p.key, "label"))}</span>
+                  {p.required ? <Badge variant="accent">{t("label.required")}</Badge> : <Badge variant="neutral">{t("label.optional")}</Badge>}
                 </div>
                 <p id={`${uid}-${p.key}-desc`} className="mt-0.5 text-sm text-brand-body">
-                  {p.explain}
-                  {p.required && <span className="sr-only"> Required for treatment, cannot be switched off.</span>}
+                  {t(purposeMsg(p.key, "explain"))}
+                  {p.required && <span className="sr-only"> {t("consent.requiredNote")}</span>}
                 </p>
               </div>
               <Switch
@@ -77,7 +80,7 @@ export function ConsentStep({
         })}
       </ul>
       <p className="mt-2 text-right text-xs text-brand-body" aria-live="polite">
-        {grantedCount} of {DEMO_PURPOSES.length} purposes on
+        {t("consent.count", { n: grantedCount, total: DEMO_PURPOSES.length })}
       </p>
 
       <div className="mt-4">
@@ -94,18 +97,18 @@ export function ConsentStep({
             aria-describedby={agreeError ? `${uid}-agree-error` : undefined}
             className="mt-0.5 h-4 w-4 shrink-0 accent-brand-primary"
           />
-          <span>I have read the notice and give my free, informed consent.</span>
+          <span>{t("consent.agree")}</span>
         </label>
         {agreeError && (
-          <p id={`${uid}-agree-error`} className="mt-1 flex items-center gap-1 text-xs font-medium text-[#B91C1C]">
-            <AlertCircle className="h-3.5 w-3.5" aria-hidden /> Tick this box to accept, or choose Reject All.
+          <p id={`${uid}-agree-error`} className="mt-1 flex items-start gap-1 text-xs font-medium text-[#B91C1C]">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden /> {t("consent.agreeError")}
           </p>
         )}
       </div>
 
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button type="button" onClick={onBack} className="btn-secondary" disabled={busy}>
-          <ArrowLeft className="h-4 w-4" aria-hidden /> Back
+          <ArrowLeft className="h-4 w-4" aria-hidden /> {t("label.back")}
         </button>
         <div className="flex flex-col-reverse gap-3 sm:flex-row">
           <button
@@ -114,15 +117,15 @@ export function ConsentStep({
             disabled={busy}
             className="btn-secondary border-brand-danger/30 text-[#B91C1C] hover:border-brand-danger hover:text-[#B91C1C]"
           >
-            <X className="h-4 w-4" aria-hidden /> Reject All
+            <X className="h-4 w-4" aria-hidden /> {t("consent.reject")}
           </button>
           <button type="button" onClick={accept} disabled={busy} className="btn-primary">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Check className="h-4 w-4" aria-hidden />}
-            Accept & Submit
+            {t("consent.accept")}
           </button>
         </div>
       </div>
-      <p className="mt-3 text-xs text-brand-body sm:text-right">Reject All is recorded too — you get a receipt either way.</p>
+      <p className="mt-3 text-xs text-brand-body sm:text-right">{t("consent.rejectNote")}</p>
     </div>
   );
 }

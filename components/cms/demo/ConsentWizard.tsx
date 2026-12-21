@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Lock, RotateCcw, Settings2 } from "lucide-react";
+import { RotateCcw, Settings2 } from "lucide-react";
 import { DEMO_PURPOSES, EMPTY_FORM, HOSPITAL, isMinor, type PatientForm } from "@/lib/consent-demo";
 import { countConsents, createConsent, resetDemoData, type ConsentRecord } from "@/lib/cms-store";
 import { ConsentStep, type OptionalChoices } from "./ConsentStep";
@@ -10,8 +10,10 @@ import { ManageStep } from "./ManageStep";
 import { NoticeStep } from "./NoticeStep";
 import { ProgressSteps, type StepId } from "./ProgressSteps";
 import { ReceiptStep } from "./ReceiptStep";
+import { useT } from "./i18n";
 
-export function ConsentWizard() {
+export function ConsentWizard({ languageSwitch }: { languageSwitch?: React.ReactNode }) {
+  const t = useT();
   const [step, setStep] = useState<StepId>("notice");
   const [done, setDone] = useState<Set<StepId>>(new Set());
   const [form, setForm] = useState<PatientForm>(EMPTY_FORM);
@@ -21,7 +23,7 @@ export function ConsentWizard() {
   const [manageKey, setManageKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<number | null>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -86,7 +88,7 @@ export function ConsentWizard() {
       refreshCount();
       go("receipt");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Couldn’t save your consent.");
+      setError(t.error(e, "error.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -104,13 +106,13 @@ export function ConsentWizard() {
     await resetDemoData();
     restart();
     refreshCount();
-    setNotice("Demo data cleared from this browser.");
-    setTimeout(() => setNotice(""), 4000);
+    setNotice(true);
+    setTimeout(() => setNotice(false), 4000);
   };
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
         <a
           href="#manage"
           onClick={(e) => {
@@ -119,15 +121,9 @@ export function ConsentWizard() {
           }}
           className="inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-primary hover:text-brand-primary-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
         >
-          <Settings2 className="h-4 w-4" aria-hidden /> Manage my consent
+          <Settings2 className="h-4 w-4" aria-hidden /> {t("wizard.manageLink")}
         </a>
-        <button
-          type="button"
-          onClick={reset}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-brand-body hover:bg-white hover:text-brand-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden /> Reset demo data
-        </button>
+        {languageSwitch}
       </div>
 
       <div className="rounded-3xl border border-brand-border bg-white p-4 shadow-lift sm:p-8">
@@ -160,18 +156,21 @@ export function ConsentWizard() {
       </div>
 
       <p role="status" aria-live="polite" className="no-print mt-3 min-h-5 text-center text-sm font-medium text-[#166534]">
-        {notice}
+        {notice ? t("wizard.resetDone") : ""}
       </p>
 
       <footer className="no-print mt-2 flex flex-col items-center gap-1 text-center text-xs text-brand-body">
-        <p className="flex items-center gap-1.5 font-medium text-brand-ink">
-          <Lock className="h-3.5 w-3.5 text-brand-primary" aria-hidden />
-          Demo only — data stays in your browser and is never sent anywhere.
-        </p>
         <p>
-          {HOSPITAL.name} is fictional.
-          {saved !== null && ` ${saved} consent record${saved === 1 ? "" : "s"} saved in this browser.`}
+          {t("wizard.fictional", { hospital: HOSPITAL.name })}
+          {saved !== null && ` ${t.plural(saved, "wizard.saved.one", "wizard.saved.other")}`}
         </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-brand-body hover:bg-white hover:text-brand-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+        >
+          <RotateCcw className="h-4 w-4" aria-hidden /> {t("wizard.reset")}
+        </button>
       </footer>
     </div>
   );

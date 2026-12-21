@@ -1,17 +1,23 @@
+"use client";
+
 import { Check, Minus } from "lucide-react";
 import { DEMO_PURPOSES } from "@/lib/consent-demo";
+import { purposeMsg } from "@/lib/consent-i18n";
 import type { ConsentRecord } from "@/lib/cms-store";
+import { useT } from "./i18n";
 
 /** Granted purposes as green chips, the rest as grey — with icons and group labels, not colour alone. */
 export function PurposeChips({ purposes }: { purposes: ConsentRecord["purposes"] }) {
+  const t = useT();
+  const label = (k: (typeof DEMO_PURPOSES)[number]["key"]) => t(purposeMsg(k, "label"));
   const granted = DEMO_PURPOSES.filter((p) => purposes[p.key].granted);
   const notGranted = DEMO_PURPOSES.filter((p) => !purposes[p.key].granted);
   return (
     <div className="space-y-3">
-      <ChipGroup title={`Granted (${granted.length})`} items={granted.map((p) => p.label)} on />
+      <ChipGroup title={t("chips.granted", { n: granted.length })} items={granted.map((p) => label(p.key))} on />
       <ChipGroup
-        title={`Not granted (${notGranted.length})`}
-        items={notGranted.map((p) => (purposes[p.key].withdrawnAt ? `${p.label} — withdrawn` : p.label))}
+        title={t("chips.notGranted", { n: notGranted.length })}
+        items={notGranted.map((p) => (purposes[p.key].withdrawnAt ? t("chips.withdrawn", { label: label(p.key) }) : label(p.key)))}
         on={false}
       />
     </div>

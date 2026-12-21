@@ -3,8 +3,22 @@
 // without touching the UI. Nothing here makes a network request.
 
 import { DEMO_PURPOSES, HOSPITAL, NOTICE_VERSION, normaliseMobile, type PurposeKey } from "./consent-demo";
+import { isLang, type ErrorCode, type Lang } from "./consent-i18n";
 
 const STORAGE_KEY = "bandiz-cms-demo:v1";
+/** UI preference, kept apart from consent records so "Reset demo data" doesn't flip the language. */
+const LANG_KEY = "bandiz-cms-demo:lang";
+
+/** Errors carry a code, not display text; the UI translates the code into the visitor's language. */
+export class StoreError extends Error {
+  constructor(
+    public readonly code: ErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = "StoreError";
+  }
+}
 
 export type ConsentStatus = "granted" | "denied" | "withdrawn";
 
@@ -58,7 +72,7 @@ function writeAll(records: ConsentRecord[]) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
   } catch {
-    throw new Error("Your browser blocked local storage, so this demo can't save your consent.");
+    throw new StoreError("storageBlocked", "localStorage is blocked");
   }
 }
 
@@ -153,14 +167,14 @@ export async function withdrawConsent(
 ): Promise<{ record: ConsentRecord; event: ConsentEvent }> {
   const all = readAll();
   const idx = all.findIndex((r) => r.id === id);
-  if (idx < 0) throw new Error("Consent record not found.");
+  if (idx < 0) throw new StoreError("notFound", "Consent record not found");
   const rec = structuredClone(all[idx]);
-  if (rec.status !== "granted") throw new Error("Only an active consent can be withdrawn.");
+  if (rec.status !== "granted") throw new StoreError("notActive", "Only an active consent can be withdrawn");
 
   const now = new Date().toISOString();
   const active = DEMO_PURPOSES.filter((p) => rec.purposes[p.key].granted).map((p) => p.key);
   const targets = which === "all" ? active : which.filter((k) => active.includes(k));
-  if (!targets.length) throw new Error("Nothing selected to withdraw.");
+  if (!targets.length) throw new StoreError("nothingSelected", "Nothing selected to withdraw");
 
   for (const k of targets) rec.purposes[k] = { granted: false, withdrawnAt: now };
   const everything = targets.length === active.length;
@@ -188,5 +202,24 @@ export async function resetDemoData(): Promise<void> {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     /* storage blocked: nothing stored either */
+  }
+}
+
+/** The visitor's chosen language for the demo, or null if they never picked one. */
+export async function getLanguage(): Promise<Lang | null> {
+  if (typeof window === "undefined") return null;
+  try {
+    const v = window.localStorage.getItem(LANG_KEY);
+    return isLang(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function setLanguage(lang: Lang): Promise<void> {
+  try {
+    window.localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    /* storage blocked: the choice just won't survive a reload */
   }
 }

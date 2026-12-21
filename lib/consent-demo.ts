@@ -1,5 +1,8 @@
 // Scenario, notice and validation for the live consent demo (/consent-management/demo).
 // The hospital is fictional on purpose — keep it that way on a public page.
+// Every user-facing string is in lib/consent-i18n.ts; this file holds structure and rules only.
+
+import { purposeMsg, translate, type KeepId, type MsgId, type NoticeRowKey, type ReasonKey } from "./consent-i18n";
 
 export const NOTICE_VERSION = "v1.2";
 
@@ -14,29 +17,55 @@ export const HOSPITAL = {
   grievanceDays: 7,
 } as const;
 
-export const NOTICE_ROWS = [
-  { what: "Name & contact", why: "Appointment booking", keep: "3 years" },
-  { what: "Health records", why: "Diagnosis & treatment", keep: "7 years" },
-  { what: "Insurance info", why: "Claim processing", keep: "5 years" },
-  { what: "Phone & email", why: "Reminders and reports", keep: "Until withdrawn" },
-] as const;
-
 export type PurposeKey = "treatment" | "records" | "reminders" | "insurer" | "research" | "marketing";
 
-export type DemoPurpose = { key: PurposeKey; label: string; explain: string; required: boolean; keep: string };
-
-export const DEMO_PURPOSES: DemoPurpose[] = [
-  { key: "treatment", label: "Treatment & diagnosis", explain: "Doctors use your details and health records to diagnose and treat you.", required: true, keep: "7 years" },
-  { key: "records", label: "Medical records retention", explain: "We keep your medical records so your care history is there when you return.", required: true, keep: "7 years" },
-  { key: "reminders", label: "Appointment reminders", explain: "SMS or WhatsApp reminders for appointments and ready reports.", required: false, keep: "Until withdrawn" },
-  { key: "insurer", label: "Sharing with your insurer", explain: "We send bills and reports to your insurer for cashless claims.", required: false, keep: "5 years" },
-  { key: "research", label: "Anonymised research", explain: "Your data, with your identity removed, may help medical research.", required: false, keep: "Until withdrawn" },
-  { key: "marketing", label: "Health offers", explain: "Occasional offers on health check-ups and packages.", required: false, keep: "Until withdrawn" },
+/** Notice table rows. Text lives in lib/consent-i18n.ts; `what/why/keep` are the English copies for other pages. */
+const NOTICE_ROW_DEFS: { key: NoticeRowKey; keepId: KeepId }[] = [
+  { key: "contact", keepId: "keep.3y" },
+  { key: "health", keepId: "keep.7y" },
+  { key: "insurance", keepId: "keep.5y" },
+  { key: "phoneEmail", keepId: "keep.untilWithdrawn" },
 ];
+export const NOTICE_ROWS = NOTICE_ROW_DEFS.map((r) => ({
+  ...r,
+  whatId: `notice.row.${r.key}.what` as const satisfies MsgId,
+  whyId: `notice.row.${r.key}.why` as const satisfies MsgId,
+  what: translate("en", `notice.row.${r.key}.what`),
+  why: translate("en", `notice.row.${r.key}.why`),
+  keep: translate("en", r.keepId),
+}));
+
+export type DemoPurpose = {
+  key: PurposeKey;
+  required: boolean;
+  keepId: KeepId;
+  /** English copies for pages outside the demo (developer docs, vault). The demo itself uses the ids. */
+  label: string;
+  explain: string;
+  keep: string;
+};
+
+const PURPOSE_DEFS: { key: PurposeKey; required: boolean; keepId: KeepId }[] = [
+  { key: "treatment", required: true, keepId: "keep.7y" },
+  { key: "records", required: true, keepId: "keep.7y" },
+  { key: "reminders", required: false, keepId: "keep.untilWithdrawn" },
+  { key: "insurer", required: false, keepId: "keep.5y" },
+  { key: "research", required: false, keepId: "keep.untilWithdrawn" },
+  { key: "marketing", required: false, keepId: "keep.untilWithdrawn" },
+];
+
+export const DEMO_PURPOSES: DemoPurpose[] = PURPOSE_DEFS.map((p) => ({
+  ...p,
+  label: translate("en", purposeMsg(p.key, "label")),
+  explain: translate("en", purposeMsg(p.key, "explain")),
+  keep: translate("en", p.keepId),
+}));
 
 export const PURPOSE_BY_KEY = Object.fromEntries(DEMO_PURPOSES.map((p) => [p.key, p])) as Record<PurposeKey, DemoPurpose>;
 
-export const REASONS = ["General consultation", "Follow-up visit", "Lab tests", "Surgery / procedure", "Emergency", "Other"];
+/** Reason-for-visit options. The form stores the key, so switching language keeps the selection. */
+export const REASONS: ReasonKey[] = ["consultation", "followUp", "labTests", "surgery", "emergency", "other"];
+export const reasonMsg = (k: ReasonKey) => `reason.${k}` as const satisfies MsgId;
 
 export type PatientForm = {
   fullName: string;
@@ -46,7 +75,7 @@ export type PatientForm = {
   guardian: string;
   address: string;
   city: string;
-  reason: string;
+  reason: ReasonKey | "";
   insurer: string;
 };
 
@@ -62,7 +91,8 @@ export const EMPTY_FORM: PatientForm = {
   insurer: "",
 };
 
-export type FormErrors = Partial<Record<keyof PatientForm, string>>;
+/** Field → message id; translated when shown, so errors follow the language switch. */
+export type FormErrors = Partial<Record<keyof PatientForm, MsgId>>;
 
 /** Field order used for "focus the first error". */
 export const FIELD_ORDER: (keyof PatientForm)[] = ["fullName", "mobile", "email", "age", "guardian", "address", "city", "reason", "insurer"];
@@ -85,25 +115,26 @@ export const isMinor = (age: string) => {
 export function validatePatient(f: PatientForm): FormErrors {
   const e: FormErrors = {};
   const name = f.fullName.trim();
-  if (!name) e.fullName = "Enter your full name.";
-  else if (name.length < 2 || !/^[\p{L} .'-]+$/u.test(name)) e.fullName = "Use letters only, at least 2 characters.";
+  if (!name) e.fullName = "err.fullName.required";
+  // \p{M} covers Indic vowel signs and the virama, so Devanagari names like "अनन्या" pass.
+  else if (name.length < 2 || !/^[\p{L}\p{M} .'-]+$/u.test(name)) e.fullName = "err.fullName.invalid";
 
   const m = normaliseMobile(f.mobile);
-  if (!f.mobile.trim()) e.mobile = "Enter your mobile number.";
-  else if (!/^[6-9]\d{9}$/.test(m)) e.mobile = "Enter a 10-digit Indian mobile number starting with 6–9.";
+  if (!f.mobile.trim()) e.mobile = "err.mobile.required";
+  else if (!/^[6-9]\d{9}$/.test(m)) e.mobile = "err.mobile.invalid";
 
-  if (!f.email.trim()) e.email = "Enter your email address.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Enter an email like name@example.com.";
+  if (!f.email.trim()) e.email = "err.email.required";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "err.email.invalid";
 
   const age = Number(f.age);
-  if (!f.age.trim()) e.age = "Enter your age.";
-  else if (!Number.isInteger(age) || age < 0 || age > 120) e.age = "Enter an age between 0 and 120.";
+  if (!f.age.trim()) e.age = "err.age.required";
+  else if (!Number.isInteger(age) || age < 0 || age > 120) e.age = "err.age.invalid";
 
   // DPDP Act s.9: a child's data needs verifiable consent from a parent or lawful guardian.
-  if (isMinor(f.age) && f.guardian.trim().length < 2) e.guardian = "Under 18: enter the parent or guardian giving consent.";
+  if (isMinor(f.age) && f.guardian.trim().length < 2) e.guardian = "err.guardian.required";
 
-  if (f.address.trim().length < 5) e.address = f.address.trim() ? "Add a little more detail (house, street, area)." : "Enter your address.";
-  if (!f.city.trim()) e.city = "Enter your city.";
-  if (!f.reason) e.reason = "Choose a reason for your visit.";
+  if (f.address.trim().length < 5) e.address = f.address.trim() ? "err.address.short" : "err.address.required";
+  if (!f.city.trim()) e.city = "err.city.required";
+  if (!f.reason) e.reason = "err.reason.required";
   return e;
 }

@@ -1,25 +1,30 @@
+"use client";
+
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
+import type { MsgId } from "@/lib/consent-i18n";
+import { useT } from "./i18n";
 
 export type StepId = "notice" | "details" | "consent" | "receipt" | "manage";
 
-export const STEPS: { id: StepId; label: string }[] = [
-  { id: "notice", label: "Notice" },
-  { id: "details", label: "Your details" },
-  { id: "consent", label: "Consent" },
-  { id: "receipt", label: "Receipt" },
-  { id: "manage", label: "Manage" },
+export const STEPS: { id: StepId; label: MsgId }[] = [
+  { id: "notice", label: "step.notice" },
+  { id: "details", label: "step.details" },
+  { id: "consent", label: "step.consent" },
+  { id: "receipt", label: "step.receipt" },
+  { id: "manage", label: "step.manage" },
 ];
 
 export function ProgressSteps({ current, done }: { current: StepId; done: Set<StepId> }) {
+  const t = useT();
   const idx = STEPS.findIndex((s) => s.id === current);
   return (
-    <nav aria-label="Progress" className="mb-6">
+    <nav aria-label={t("progress.label")} className="mb-6">
       {/* Mobile: compact text + bar */}
       <div className="sm:hidden">
         <div className="flex items-baseline justify-between text-xs font-semibold">
-          <span className="text-brand-primary">Step {idx + 1} of {STEPS.length}</span>
-          <span className="text-brand-ink">{STEPS[idx].label}</span>
+          <span className="text-brand-primary">{t("progress.stepOf", { n: idx + 1, total: STEPS.length })}</span>
+          <span className="text-brand-ink">{t(STEPS[idx].label)}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-brand-border" aria-hidden>
           <div className="h-full rounded-full bg-brand-gradient transition-all" style={{ width: `${((idx + 1) / STEPS.length) * 100}%` }} />
@@ -44,8 +49,8 @@ export function ProgressSteps({ current, done }: { current: StepId; done: Set<St
                   {isDone ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden /> : i + 1}
                 </span>
                 <span className={cn("whitespace-nowrap text-sm", isCurrent ? "font-semibold text-brand-ink" : "text-brand-body")}>
-                  {s.label}
-                  {isDone && <span className="sr-only"> (done)</span>}
+                  {t(s.label)}
+                  {isDone && <span className="sr-only"> {t("progress.done")}</span>}
                 </span>
               </span>
               {i < STEPS.length - 1 && <span className={cn("mx-3 h-0.5 flex-1 rounded", isDone ? "bg-brand-success" : "bg-brand-border")} aria-hidden />}

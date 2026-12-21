@@ -8,7 +8,7 @@ import { IMAGES } from "@/lib/mock-data";
 type Pillar = {
   title: string;
   promise: string;
-  bullets: [string, string, string];
+  bullets: string[];
   image: (typeof IMAGES)[keyof typeof IMAGES];
   url: string;
   href: string;
@@ -37,6 +37,7 @@ const PILLARS: Pillar[] = [
       "Plain-language notice: what, why, how long",
       "Accept, reject or withdraw per purpose",
       "Consent receipt by email and SMS, instantly",
+      "Notice and form in English or Hindi",
     ],
     image: IMAGES.consentForm,
     url: "bandiztechnoz.com/consent-management/demo",
