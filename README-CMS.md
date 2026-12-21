@@ -8,16 +8,32 @@ Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, framer-mot
 ```bash
 npm install
 npm run dev        # http://localhost:3000/consent-management
-npm run build      # production build
+npm run build      # static export into out/
 npm run typecheck
 npm run lint
 ```
+
+## Static export
+
+The site builds as a fully static site (`output: "export"` in `next.config.ts`), ready for Cloudflare
+static hosting. `npm run build` writes every page to `out/`. There is no Node server in production.
+
+- **`next start` no longer works.** To test a production build locally, serve `out/` with any static
+  server that maps `/page` to `page.html`, the way Cloudflare does. For example: `npx serve out`.
+- **The root redirect lives in `public/_redirects`** (`/ → /consent-management`, 301). Cloudflare applies it,
+  and the build copies it to `out/`. A plain local static server ignores it. There, `/` redirects only
+  once JavaScript has loaded.
+- **Images are served unoptimised** (`images: { unoptimized: true }`). Next does not resize them or
+  convert them to WebP, so `public/images/` files are sent as they are. Keep them small: the placeholders
+  are 40–52 KB each.
+- Don't add route handlers, server actions, middleware, `headers()`/`cookies()` or per-request metadata:
+  the export build fails or drops them.
 
 ## Routes
 
 | Route | What it is | Mock or functional |
 | --- | --- | --- |
-| `/` | Redirects to `/consent-management`. | — |
+| `/` | Redirects to `/consent-management` (via `public/_redirects` on Cloudflare). | — |
 | `/consent-management` | Overview page: hero, DPDP principles, with/without, four pillars, how it works, three panel teasers, who it's for, integrations, plans, FAQ, closing call to action. | Static content. The FAQ accordion is the only interactive part. |
 | `/consent-management/demo` | Patient registration and consent at a fictional hospital: notice → details → consent → receipt → manage/withdraw. | **Functional**, in the browser only. Records are saved to `localStorage` and survive a reload. "Reset demo data" clears them. |
 | `/consent-management/admin-demo` | Admin panel: dashboard, form builder, consent records, reports, audit log. | **Mostly functional on sample data.** Filters, pagination, the record dialog and CSV / receipt downloads work. Data comes from `lib/mock-data.ts` and resets on reload. Charts are static SVG. PDF export and Settings are disabled. |
@@ -72,7 +88,8 @@ The overview uses seven placeholder PNGs in `public/images/`, all 1200×800:
 To use real images:
 
 1. Export each at **1200×800 (3:2)**, or any size with the same ratio. Cards crop with `object-cover`.
-2. Save it over the placeholder with the **same file name**. No code change is needed.
+2. Save it over the placeholder with the **same file name**. No code change is needed. Images are served
+   as they are, unoptimised (see Static export), so compress them before saving.
 3. If you change a file name, size or subject, update its entry in `IMAGES` in `lib/mock-data.ts`.
    **Rewrite the `alt` text there** so it describes the real picture.
 4. If you delete a real image by mistake, `node scripts/generate-placeholders.mjs` recreates any missing placeholder.
