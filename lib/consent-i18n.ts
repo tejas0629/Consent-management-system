@@ -22,7 +22,7 @@ const MESSAGES = {
   /* ---------- language switch ---------- */
   "lang.name": { en: "English", hi: "हिन्दी" },
   "lang.label": { en: "Language", hi: "भाषा" },
-  "lang.changed": { en: "Language changed to English.", hi: "भाषा बदलकर हिन्दी कर दी गई है।" },
+  "lang.changed": { en: "Language changed to English.", hi: "भाषा हिन्दी कर दी गई है।" },
 
   /* ---------- page ---------- */
   "page.back": { en: "Overview", hi: "मुख्य पेज" },
@@ -58,7 +58,7 @@ const MESSAGES = {
   "step.manage": { en: "Manage", hi: "बदलें" },
 
   /* ---------- shared labels ---------- */
-  "label.fiduciary": { en: "Data Fiduciary", hi: "डेटा फ़िड्यूशरी (ज़िम्मेदार संस्था)" },
+  "label.fiduciary": { en: "Data Fiduciary", hi: "आपका डेटा रखने वाली संस्था (डेटा फ़िड्यूशरी)" },
   "label.dpo": { en: "Data Protection Officer", hi: "डेटा प्रोटेक्शन ऑफ़िसर" },
   "label.consentId": { en: "Consent ID", hi: "सहमति आईडी" },
   "label.patient": { en: "Patient", hi: "मरीज़" },
@@ -106,12 +106,12 @@ const MESSAGES = {
 
   /* ---------- step 2: details ---------- */
   "details.title": { en: "Your details", hi: "आपकी जानकारी" },
-  "details.sub": { en: "Fields marked * are required.", hi: "* वाले खाने भरना ज़रूरी है।" },
+  "details.sub": { en: "Fields marked * are required.", hi: "* वाले फ़ील्ड भरना ज़रूरी है।" },
   "details.optional": { en: "(optional)", hi: "(ज़रूरी नहीं)" },
-  "details.fix.one": { en: "Please fix 1 field below.", hi: "कृपया नीचे 1 खाना ठीक करें।" },
-  "details.fix.other": { en: "Please fix {n} fields below.", hi: "कृपया नीचे {n} खाने ठीक करें।" },
-  "details.attention.one": { en: "1 field needs attention.", hi: "1 खाने पर ध्यान दें।" },
-  "details.attention.other": { en: "{n} fields need attention.", hi: "{n} खानों पर ध्यान दें।" },
+  "details.fix.one": { en: "Please fix 1 field below.", hi: "कृपया नीचे 1 फ़ील्ड ठीक करें।" },
+  "details.fix.other": { en: "Please fix {n} fields below.", hi: "कृपया नीचे {n} फ़ील्ड ठीक करें।" },
+  "details.attention.one": { en: "1 field needs attention.", hi: "1 फ़ील्ड पर ध्यान दें।" },
+  "details.attention.other": { en: "{n} fields need attention.", hi: "{n} फ़ील्ड पर ध्यान दें।" },
   "field.fullName": { en: "Full name", hi: "पूरा नाम" },
   "field.fullName.placeholder": { en: "As on your ID card", hi: "जैसा आपके पहचान पत्र पर लिखा है" },
   "field.mobile": { en: "Mobile number", hi: "मोबाइल नंबर" },
@@ -130,7 +130,7 @@ const MESSAGES = {
   "field.reason.choose": { en: "Choose…", hi: "चुनें…" },
   "field.insurer": { en: "Insurance provider", hi: "इंश्योरेंस कंपनी" },
   "reason.consultation": { en: "General consultation", hi: "डॉक्टर से सलाह" },
-  "reason.followUp": { en: "Follow-up visit", hi: "दोबारा दिखाने आए हैं" },
+  "reason.followUp": { en: "Follow-up visit", hi: "फ़ॉलो-अप (दोबारा दिखाना)" },
   "reason.labTests": { en: "Lab tests", hi: "लैब जाँच" },
   "reason.surgery": { en: "Surgery / procedure", hi: "ऑपरेशन / प्रोसीजर" },
   "reason.emergency": { en: "Emergency", hi: "इमरजेंसी" },
@@ -142,7 +142,7 @@ const MESSAGES = {
   "err.mobile.required": { en: "Enter your mobile number.", hi: "अपना मोबाइल नंबर लिखें।" },
   "err.mobile.invalid": { en: "Enter a 10-digit Indian mobile number starting with 6–9.", hi: "6 से 9 से शुरू होने वाला 10 अंकों का भारतीय मोबाइल नंबर लिखें।" },
   "err.email.required": { en: "Enter your email address.", hi: "अपना ईमेल पता लिखें।" },
-  "err.email.invalid": { en: "Enter an email like name@example.com.", hi: "ईमेल इस तरह लिखें: name@example.com" },
+  "err.email.invalid": { en: "Enter an email like name@example.com.", hi: "ईमेल इस तरह लिखें: name@example.com।" },
   "err.age.required": { en: "Enter your age.", hi: "अपनी उम्र लिखें।" },
   "err.age.invalid": { en: "Enter an age between 0 and 120.", hi: "0 से 120 के बीच उम्र लिखें।" },
   "err.guardian.required": { en: "Under 18: enter the parent or guardian giving consent.", hi: "18 साल से कम: सहमति देने वाले माता-पिता या अभिभावक का नाम लिखें।" },
@@ -203,7 +203,7 @@ const MESSAGES = {
   "receipt.download": { en: "Download receipt", hi: "रसीद डाउनलोड करें" },
   "receipt.email": { en: "Email receipt", hi: "ईमेल पर रसीद" },
   "receipt.sms": { en: "SMS receipt", hi: "एसएमएस पर रसीद" },
-  "receipt.printHint": { en: "Download opens your browser’s print dialog — choose “Save as PDF”.", hi: "डाउनलोड दबाने पर ब्राउज़र का प्रिंट विंडो खुलेगा — वहाँ “पीडीएफ़ के रूप में सेव करें” चुनें।" },
+  "receipt.printHint": { en: "Download opens your browser’s print dialog — choose “Save as PDF”.", hi: "डाउनलोड दबाने पर ब्राउज़र की प्रिंट विंडो खुलेगी — वहाँ “पीडीएफ़ के रूप में सेव करें” चुनें।" },
   "receipt.changeChoice": { en: "Change my choice", hi: "अपना फ़ैसला बदलें" },
   "receipt.manageOrWithdraw": { en: "Manage or withdraw", hi: "सहमति बदलें या वापस लें" },
   "chips.granted": { en: "Granted ({n})", hi: "दी गई ({n})" },
@@ -237,7 +237,7 @@ const MESSAGES = {
   "manage.sub": { en: "Look up your consent, switch off what you no longer want, or withdraw everything.", hi: "अपनी सहमति खोजें, जो अब नहीं चाहिए उसे बंद करें, या पूरी सहमति वापस लें।" },
   "manage.query": { en: "Consent ID or mobile number", hi: "सहमति आईडी या मोबाइल नंबर" },
   "manage.query.placeholder": { en: "BZ-CNS-… or 10-digit mobile", hi: "BZ-CNS-… या 10 अंकों का मोबाइल" },
-  "manage.queryHint": { en: "Looks only in this browser’s demo records.", hi: "सिर्फ़ इसी ब्राउज़र के डेमो रिकॉर्ड में खोजता है।" },
+  "manage.queryHint": { en: "Looks only in this browser’s demo records.", hi: "यह सिर्फ़ इसी ब्राउज़र के डेमो रिकॉर्ड में खोजता है।" },
   "manage.find": { en: "Find", hi: "खोजें" },
   "manage.queryRequired": { en: "Enter your consent ID or mobile number.", hi: "अपनी सहमति आईडी या मोबाइल नंबर लिखें।" },
   "manage.notFound": { en: "No consent found for that ID or mobile number in this browser.", hi: "इस ब्राउज़र में इस आईडी या मोबाइल नंबर की कोई सहमति नहीं मिली।" },
